@@ -1,0 +1,614 @@
+ =============================index page explain ===========
+<html>
+  <head>
+    <title>JS Project : </title>
+    <script src="./emp.js"></script>
+    <link href="./style.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  </head>
+  <body class="container text-center" onload="init()">
+    <h1 style="color:red">Employee Management Project</h1>
+    <hr/>
+    <div>
+        <input type="number" class="fields" placeholder="Emp No" id="eno">
+        <input type="text" class="fields"  placeholder="Emp Name" id="enm">
+        <select id="job"  class="fields" >
+            <option value="0">Select Job Profile</option>
+            <option>Manager</option>
+            <option>Analyst</option>
+            <option>Team-Lead</option>
+            <option>Programmer</option>
+        </select>
+        
+        <input type="number"  class="fields" placeholder="Salary" id="sal">
+        <input type="number"  class="fields" placeholder="Commission" id="comm">
+        <input type="number"  class="fields" placeholder="Bonus" id="bonus">
+    </div>
+    <br/><br/>
+    <div  align="center">
+        <button class="btn-lg btn-warning" onclick="getProcess()">Get Data</button>
+        <button class="btn-lg btn-success" onclick="saveDataInLocalStorage()">Save Data</button>
+    </div>
+    <hr/>
+    <table class=" table table-primary table-stripped table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>S.No.</th>
+                <th>Empno</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Salary</th>
+                <th>Commission</th>
+                <th>Bonus</th>
+                <th>Gross Amount</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+    </table>
+  </body>
+</html>
+
+=============================answer_index-page_explain======================================================
+
+
+HTML कोड का हिंदी-इंग्लिश में चरण-दर-चरण विवरण
+यह HTML कोड एक Employee Management Project के लिए है, जिसमें उपयोगकर्ता कर्मचारी की जानकारी दर्ज कर सकते हैं, उसे स्थानीय भंडारण (Local Storage) में सहेज सकते हैं और टेबल में प्रदर्शित कर सकते हैं। आइए हम इस कोड को चरण-दर-चरण समझें:
+
+HTML Structure
+HTML Structure का आरंभ | Beginning of HTML Structure:
+
+html
+Copy code
+<html>
+  <head>
+    <title>JS Project : </title>
+    <script src="./emp.js"></script>
+    <link href="./style.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  </head>
+<title> टैग पेज का शीर्षक सेट करता है | Sets the title of the page.
+<script src="./emp.js"></script> एक बाहरी जावास्क्रिप्ट फ़ाइल emp.js को शामिल करता है | Includes an external JavaScript file emp.js.
+<link href="./style.css" rel="stylesheet"/> एक बाहरी CSS फ़ाइल style.css को शामिल करता है | Includes an external CSS file style.css.
+Bootstrap CSS और JS को लोड करता है जिससे स्टाइलिंग और इंटरैक्टिव एलिमेंट्स का उपयोग किया जा सके | Loads Bootstrap CSS and JS for styling and interactive elements.
+<body> टैग में onload="init()" का उपयोग किया गया है, जो पेज लोड होते ही init() फंक्शन को कॉल करेगा | The <body> tag uses onload="init()" to call the init() function when the page loads.
+मुख्य हेडर और इनपुट फील्ड्स | Main Header and Input Fields:
+
+html
+Copy code
+<body class="container text-center" onload="init()">
+  <h1 style="color:red">Employee Management Project</h1>
+  <hr/>
+  <div>
+      <input type="number" class="fields" placeholder="Emp No" id="eno">
+      <input type="text" class="fields" placeholder="Emp Name" id="enm">
+      <select id="job" class="fields">
+          <option value="0">Select Job Profile</option>
+          <option>Manager</option>
+          <option>Analyst</option>
+          <option>Team-Lead</option>
+          <option>Programmer</option>
+      </select>
+      <input type="number" class="fields" placeholder="Salary" id="sal">
+      <input type="number" class="fields" placeholder="Commission" id="comm">
+      <input type="number" class="fields" placeholder="Bonus" id="bonus">
+  </div>
+  <br/><br/>
+<h1 style="color:red">Employee Management Project</h1> शीर्षक को लाल रंग में सेट करता है | Sets the title in red color.
+<hr/> एक क्षैतिज रेखा डालता है | Adds a horizontal line.
+<div> के अंदर विभिन्न input और select फील्ड्स हैं जो कर्मचारी की जानकारी दर्ज करने के लिए उपयोग किए जाते हैं | Inside <div> there are various input and select fields used to enter employee information:
+Emp No के लिए <input type="number" id="eno"> | For Emp No.
+Emp Name के लिए <input type="text" id="enm"> | For Emp Name.
+Job Profile के लिए <select id="job"> | For Job Profile.
+Salary, Commission, और Bonus के लिए अन्य input फील्ड्स | For Salary, Commission, and Bonus.
+Buttons:
+
+html
+Copy code
+<div align="center">
+    <button class="btn-lg btn-warning" onclick="getProcess()">Get Data</button>
+    <button class="btn-lg btn-success" onclick="saveDataInLocalStorage()">Save Data</button>
+</div>
+<hr/>
+<div> के अंदर दो बटन हैं | Inside <div> there are two buttons:
+Get Data बटन जो getProcess() फंक्शन को कॉल करता है | The Get Data button calls the getProcess() function.
+Save Data बटन जो saveDataInLocalStorage() फंक्शन को कॉल करता है | The Save Data button calls the saveDataInLocalStorage() function.
+Table Structure:
+
+html
+Copy code
+<table class="table table-primary table-stripped table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>S.No.</th>
+            <th>Empno</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Salary</th>
+            <th>Commission</th>
+            <th>Bonus</th>
+            <th>Gross Amount</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+</table>
+</body>
+</html>
+<table> टैग के माध्यम से एक टेबल बनाई गई है | A table is created using the <table> tag:
+thead के अंदर टेबल हेडर (<th>) हैं जो कॉलम के नाम बताते हैं: S.No., Empno, Name, Designation, Salary, Commission, Bonus, Gross Amount, Remove | Inside thead there are table headers (<th>) indicating column names.
+tbody टैग में id="tbody" सेट किया गया है, जिससे हम जावास्क्रिप्ट के माध्यम से टेबल की rows को dynamically जोड़ सकें | The tbody tag is set with id="tbody", allowing us to dynamically add rows using JavaScript.
+JavaScript Functions (emp.js)
+अब इस HTML कोड में उल्लिखित getProcess() और saveDataInLocalStorage() functions का भी विवरण देते हैं:
+
+emp.js
+javascript
+Copy code
+// Initialization function
+function init() {
+    // Load data from local storage and display it
+    loadDataFromLocalStorage();
+}
+
+// Function to get data from input fields
+function getProcess() {
+    const empNo = document.getElementById('eno').value;
+    const empName = document.getElementById('enm').value;
+    const job = document.getElementById('job').value;
+    const salary = document.getElementById('sal').value;
+    const commission = document.getElementById('comm').value;
+    const bonus = document.getElementById('bonus').value;
+    
+    if(empNo && empName && job !== "0" && salary && commission && bonus) {
+        const grossAmount = parseFloat(salary) + parseFloat(commission) + parseFloat(bonus);
+        addToTable(empNo, empName, job, salary, commission, bonus, grossAmount);
+    } else {
+        alert('Please fill all the fields correctly.');
+    }
+}
+
+// Function to add data to table
+function addToTable(empNo, empName, job, salary, commission, bonus, grossAmount) {
+    const tbody = document.getElementById('tbody');
+    const row = document.createElement('tr');
+    
+    row.innerHTML = `
+        <td></td>
+        <td>${empNo}</td>
+        <td>${empName}</td>
+        <td>${job}</td>
+        <td>${salary}</td>
+        <td>${commission}</td>
+        <td>${bonus}</td>
+        <td>${grossAmount}</td>
+        <td><button class="btn btn-danger" onclick="removeRow(this)">Remove</button></td>
+    `;
+    
+    tbody.appendChild(row);
+    updateRowNumbers();
+}
+
+// Function to update row numbers
+function updateRowNumbers() {
+    const rows = document.querySelectorAll('#tbody tr');
+    rows.forEach((row, index) => {
+        row.cells[0].innerText = index + 1;
+    });
+}
+
+// Function to save data in local storage
+function saveDataInLocalStorage() {
+    const rows = document.querySelectorAll('#tbody tr');
+    const data = Array.from(rows).map(row => ({
+        empNo: row.cells[1].innerText,
+        empName: row.cells[2].innerText,
+        job: row.cells[3].innerText,
+        salary: row.cells[4].innerText,
+        commission: row.cells[5].innerText,
+        bonus: row.cells[6].innerText,
+        grossAmount: row.cells[7].innerText
+    }));
+    localStorage.setItem('employees', JSON.stringify(data));
+}
+
+// Function to load data from local storage
+function loadDataFromLocalStorage() {
+    const data = JSON.parse(localStorage.getItem('employees')) || [];
+    data.forEach(emp => {
+        addToTable(emp.empNo, emp.empName, emp.job, emp.salary, emp.commission, emp.bonus, emp.grossAmount);
+    });
+}
+
+// Function to remove row
+function removeRow(button) {
+    const row = button.parentElement.parentElement;
+    row.remove();
+    updateRowNumbers();
+    saveDataInLocalStorage();
+}
+Functions Explanation in Hindi-English
+init Function:
+
+पेज लोड होने पर कॉल किया जाता है | Called when the page loads.
+स्थानीय भंडारण (Local Storage) से डेटा लोड करता है और उसे प्रदर्शित करता है | Loads data from local storage and displays it.
+getProcess Function:
+
+इनपुट फील्ड्स से डेटा प्राप्त करता है | Gets data from input fields.
+अगर सभी फील्ड्स सही ढंग से भरे गए हैं तो डेटा को टेबल में जोड़ता है | If all fields are correctly filled, it adds the data to the table.
+grossAmount की गणना करता है (Salary + Commission + Bonus) | Calculates the grossAmount (Salary + Commission + Bonus).
+addToTable Function:
+
+टेबल में नई row जोड़ता है | Adds a new row to the table.
+नई row को HTML के रूप में जोड़ता है | Inserts the new row as HTML.
+updateRowNumbers function को कॉल करता है जिससे row numbers अपडेट होते हैं | Calls updateRowNumbers function to update row numbers.
+updateRowNumbers Function:
+
+सभी rows के लिए row numbers अपडेट करता है | Updates row numbers for all rows.
+tbody में सभी rows का चयन करता है और प्रत्येक row का index अपडेट करता है | Selects all rows in tbody and updates the index for each row.
+saveDataInLocalStorage Function:
+
+टेबल की सभी rows का डेटा स्थानीय भंडारण (Local Storage) में सहेजता है | Saves data of all rows in the table to local storage.
+rows के डेटा को एक array में बदलता है और JSON के रूप में स्थानीय भंडारण में सहेजता है | Converts the row data to an array and saves it to local storage as JSON.
+loadDataFromLocalStorage Function:
+
+स्थानीय भंडारण (Local Storage) से डेटा लोड करता है और addToTable function को कॉल करके उसे टेबल में जोड़ता है | Loads data from local storage and adds it to the table by calling addToTable function.
+removeRow Function:
+
+एक row को हटाता है | Removes a row.
+हटाई गई row के बाद row numbers को अपडेट करता है और डेटा को फिर से स्थानीय भंडारण (Local Storage) में सहेजता है | Updates row numbers and saves the data again to local storage after removing the row.
+
+
+====================================================================================================================================================================
+
+
+=========================java-script_code_======================
+
+
+var eno = undefined;
+var enm = undefined;
+var job = undefined;
+var sal = undefined;
+var comm = undefined;
+var bonus = undefined;
+var tbody = undefined;
+
+var empary=[];
+
+function init()
+{
+    eno = document.getElementById("eno");
+    enm = document.getElementById("enm");
+    job = document.getElementById("job");
+    sal = document.getElementById("sal");
+    comm = document.getElementById("comm");
+    bonus = document.getElementById("bonus");
+    tbody = document.getElementById("tbody");
+
+    //Data Fetch From Local Storage
+    var data = localStorage.getItem("employee");
+
+    //Convert String type Data into Object
+    var eData = JSON.parse(data);
+
+    for(let e of eData)
+    {
+       //console.log(e);
+       empary.push(e);  //Data Push in Array 
+       showData(e);  //call by Object
+    }
+}
+
+function getProcess()
+{
+    var emp_no = eno.value;
+    var emp_enm = enm.value;
+    var emp_job = job.value;
+    var emp_sal = parseInt(sal.value);
+    var emp_comm = parseInt(comm.value);
+    var emp_bonus = parseInt(bonus.value);
+
+
+
+    console.log(emp_no.length+" : "+emp_enm.length+" : "+emp_job+" : "+isNaN(emp_sal)+" : "+isNaN(emp_comm)+" : "+isNaN(emp_bonus));
+
+   if(emp_no.length != 0 && emp_enm.length != 0 && emp_job != 0 && (!isNaN(emp_sal)) && (!isNaN(emp_comm)) && (!isNaN(emp_bonus)))
+    {
+       // // var obj = {emp_no:emp_no,emp_enm:emp_enm,emp_job:emp_job,emp_sal:emp_sal,emp_bonus:emp_bonus,emp_comm:emp_comm};
+        // or 
+        var obj = {emp_no,emp_enm,emp_job,emp_sal,emp_bonus,emp_comm};
+
+       empary.push(obj);
+       console.log("Length : "+empary.length);
+
+       //Step 2
+       var empData = JSON.stringify(empary);
+   
+        //Data Save in Local Storage
+       localStorage.setItem("employee",empData); 
+       
+       showData(obj); //call show Method
+       clearFileds();
+    }
+    else
+    {
+      alert("Plz Enter Fill");
+    }
+
+
+   
+  
+}
+/* //Step 1
+function saveDataInLocalStorage()
+{
+   console.log(empary);
+   //Convert Array oject into String
+   var empData = JSON.stringify(empary);
+
+   //Data Save in Local Storage
+   localStorage.setItem("employee",empData);
+}
+*/
+function showData(obj)
+{
+   var tr = document.createElement("tr");
+   var td1 = document.createElement("td");
+   var td2 = document.createElement("td");
+   var td3 = document.createElement("td");
+   var td4 = document.createElement("td");
+   var td5 = document.createElement("td");
+   var td6 = document.createElement("td");
+   var td7 = document.createElement("td");
+   var td8 = document.createElement("td");
+   var td9 = document.createElement("td");
+
+   //Create Button
+   var btn = document.createElement("button");
+   btn.innerText = "Delete";
+   btn.setAttribute("class","btn-lg btn-danger");
+   btn.onclick=deleteData;
+
+
+
+   td1.innerText = empary.length;
+   tr.appendChild(td1);
+
+   
+   td2.innerText = obj.emp_no;
+   tr.appendChild(td2);
+
+   td3.innerText = obj.emp_enm;
+   tr.appendChild(td3);
+
+   td4.innerText = obj.emp_job;
+   tr.appendChild(td4);
+
+   td5.innerText = obj.emp_sal;
+   tr.appendChild(td5);
+
+   td6.innerText = obj.emp_comm;
+   tr.appendChild(td6);
+
+   td7.innerText = obj.emp_bonus;
+   tr.appendChild(td7);
+
+   td8.innerText = obj.emp_sal + obj.emp_bonus + obj.emp_comm;
+   tr.appendChild(td8);
+
+   td9.appendChild(btn);
+   tr.appendChild(td9);
+
+   var idx = empary.length-1;
+   btn.setAttribute("data-idx",idx);
+
+   tbody.appendChild(tr);
+}
+
+function clearFileds()
+{
+    eno.value = '';
+    enm.value = '';
+    job.value = '';
+    sal.value = '';
+    comm.value = '';
+    bonus.value = '';
+}
+
+function deleteData()
+{
+    //alert("Hello...."+this);
+    var id = this.getAttribute('data-idx');  
+   //alert("Id is : "+id);
+   empary.splice(id,1);
+   
+   //Data Remove From Table not a Local Storage
+   this.parentElement.parentElement.remove();
+
+   
+   //Data Remove from Local Storage
+     // This Code => Comming Soon.....
+}
+
+
+===========================java-script_code_explain==========================
+
+
+इस कोड का उद्देश्य एक Employee Management Project के लिए है, जिसमें उपयोगकर्ता कर्मचारी की जानकारी दर्ज कर सकते हैं, उसे स्थानीय भंडारण (Local Storage) में सहेज सकते हैं और टेबल में प्रदर्शित कर सकते हैं। आइए हम इस कोड को चरण-दर-चरण समझते हैं:
+
+JavaScript कोड का चरण-दर-चरण हिंदी-इंग्लिश विवरण
+Global Variables
+ग्लोबल वैरिएबल्स का डिक्लेरेशन | Declaration of Global Variables:
+javascript
+Copy code
+var eno = undefined;
+var enm = undefined;
+var job = undefined;
+var sal = undefined;
+var comm = undefined;
+var bonus = undefined;
+var tbody = undefined;
+
+var empary = [];
+ये वैरिएबल्स HTML के अलग-अलग इनपुट फील्ड्स और टेबल बॉडी को होल्ड करते हैं | These variables hold references to different input fields and table body in HTML.
+empary एक एरे है जो सभी कर्मचारियों की जानकारी रखेगा | empary is an array that will hold all the employee information.
+Initialization Function
+init Function:
+javascript
+Copy code
+function init() {
+    eno = document.getElementById("eno");
+    enm = document.getElementById("enm");
+    job = document.getElementById("job");
+    sal = document.getElementById("sal");
+    comm = document.getElementById("comm");
+    bonus = document.getElementById("bonus");
+    tbody = document.getElementById("tbody");
+
+    // Data Fetch From Local Storage
+    var data = localStorage.getItem("employee");
+
+    // Convert String type Data into Object
+    var eData = JSON.parse(data);
+
+    for(let e of eData) {
+       empary.push(e);  // Data Push in Array 
+       showData(e);  // call by Object
+    }
+}
+HTML डॉक्यूमेंट से सभी इनपुट फील्ड्स और टेबल बॉडी को पकड़ता है | Captures all input fields and table body from the HTML document.
+स्थानीय भंडारण (Local Storage) से डेटा लोड करता है और उसे जावास्क्रिप्ट ऑब्जेक्ट में कनवर्ट करता है | Loads data from local storage and converts it to a JavaScript object.
+लोड किए गए प्रत्येक कर्मचारी डेटा को empary एरे में पुश करता है और उसे टेबल में प्रदर्शित करता है | Pushes each loaded employee data into the empary array and displays it in the table.
+Get Process Function
+getProcess Function:
+javascript
+Copy code
+function getProcess() {
+    var emp_no = eno.value;
+    var emp_enm = enm.value;
+    var emp_job = job.value;
+    var emp_sal = parseInt(sal.value);
+    var emp_comm = parseInt(comm.value);
+    var emp_bonus = parseInt(bonus.value);
+
+    if(emp_no.length != 0 && emp_enm.length != 0 && emp_job != 0 && (!isNaN(emp_sal)) && (!isNaN(emp_comm)) && (!isNaN(emp_bonus))) {
+        var obj = {emp_no, emp_enm, emp_job, emp_sal, emp_bonus, emp_comm};
+
+        empary.push(obj);
+
+        var empData = JSON.stringify(empary);
+        localStorage.setItem("employee", empData); 
+        
+        showData(obj); // call show Method
+        clearFileds();
+    } else {
+        alert("Plz Enter Fill");
+    }
+}
+इनपुट फील्ड्स से कर्मचारी डेटा प्राप्त करता है और उसे वैरिएबल्स में स्टोर करता है | Gets employee data from input fields and stores it in variables.
+अगर सभी फील्ड्स सही ढंग से भरे गए हैं, तो एक ऑब्जेक्ट बनाता है और उसे empary एरे में जोड़ता है | If all fields are correctly filled, it creates an object and adds it to the empary array.
+इस ऑब्जेक्ट को JSON स्ट्रिंग में कनवर्ट करके स्थानीय भंडारण (Local Storage) में सहेजता है | Converts this object to a JSON string and saves it in local storage.
+फिर showData फंक्शन को कॉल करता है ताकि नया डेटा टेबल में प्रदर्शित हो सके और अंत में फील्ड्स को साफ करता है | Then calls showData function to display the new data in the table and finally clears the fields.
+Show Data Function
+showData Function:
+javascript
+Copy code
+function showData(obj) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td");
+    var td2 = document.createElement("td");
+    var td3 = document.createElement("td");
+    var td4 = document.createElement("td");
+    var td5 = document.createElement("td");
+    var td6 = document.createElement("td");
+    var td7 = document.createElement("td");
+    var td8 = document.createElement("td");
+    var td9 = document.createElement("td");
+
+    // Create Button
+    var btn = document.createElement("button");
+    btn.innerText = "Delete";
+    btn.setAttribute("class","btn-lg btn-danger");
+    btn.onclick = deleteData;
+
+    td1.innerText = empary.length;
+    tr.appendChild(td1);
+
+    td2.innerText = obj.emp_no;
+    tr.appendChild(td2);
+
+    td3.innerText = obj.emp_enm;
+    tr.appendChild(td3);
+
+    td4.innerText = obj.emp_job;
+    tr.appendChild(td4);
+
+    td5.innerText = obj.emp_sal;
+    tr.appendChild(td5);
+
+    td6.innerText = obj.emp_comm;
+    tr.appendChild(td6);
+
+    td7.innerText = obj.emp_bonus;
+    tr.appendChild(td7);
+
+    td8.innerText = obj.emp_sal + obj.emp_bonus + obj.emp_comm;
+    tr.appendChild(td8);
+
+    td9.appendChild(btn);
+    tr.appendChild(td9);
+
+    var idx = empary.length - 1;
+    btn.setAttribute("data-idx", idx);
+
+    tbody.appendChild(tr);
+}
+एक नई टेबल row (tr) और उसमें 9 टेबल डाटा (td) एलिमेंट्स बनाता है | Creates a new table row (tr) and 9 table data (td) elements within it.
+डिलीट बटन बनाता है और उसे td में जोड़ता है | Creates a delete button and adds it to td.
+प्रत्येक td में कर्मचारी डेटा जोड़ता है और इसे tr में जोड़ता है | Adds employee data to each td and appends them to tr.
+बटन को सही कर्मचारी इंडेक्स (data-idx) के साथ सेट करता है ताकि बाद में इसे हटाया जा सके | Sets the button with the correct employee index (data-idx) for later removal.
+अंत में, tr को tbody में जोड़ता है | Finally, appends the tr to tbody.
+Clear Fields Function
+clearFileds Function:
+javascript
+Copy code
+function clearFileds() {
+    eno.value = '';
+    enm.value = '';
+    job.value = '';
+    sal.value = '';
+    comm.value = '';
+    bonus.value = '';
+}
+सभी इनपुट फील्ड्स को खाली करता है | Clears all the input fields.
+Delete Data Function
+deleteData Function:
+javascript
+Copy code
+function deleteData() {
+    var id = this.getAttribute('data-idx');
+    empary.splice(id, 1);
+    
+    // Data Remove From Table not a Local Storage
+    this.parentElement.parentElement.remove();
+    
+    // Data Remove from Local Storage
+    var empData = JSON.stringify(empary);
+    localStorage.setItem("employee", empData); 
+}
+data-idx एट्रिब्यूट के माध्यम से कर्मचारी के इंडेक्स को पकड़ता है | Captures the index of the employee through data-idx attribute.
+empary एरे से इस इंडेक्स पर कर्मचारी डेटा को हटाता है | Removes the employee data at this index from the empary array.
+HTML टेबल से इस row को हटाता है | Removes this row from the HTML table.
+स्थानीय भंडारण (Local Storage) में अपडेटेड एरे को फिर से सहेजता है | Saves the updated array back to local storage.
+
+
+
+
+
+
+
+
+
